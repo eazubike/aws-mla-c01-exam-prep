@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS MLA-C01 Exam Prep - Daily Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>AWS ML Engineer Associate</h1>
+                <p class="subtitle">MLA-C01 Exam Practice - 200 Questions</p>
+            </div>
+            <div class="header-actions">
+                <button id="dark-mode-btn" class="dark-toggle" title="Toggle dark mode">&#127769;</button>
+            </div>
+        </header>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <div class="progress-stats">
+                <span id="correct-total">0</span> correct / <span id="attempted-total">0</span> attempted
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+            </div>
+            <div class="progress-percentage" id="progress-percentage">0% mastery</div>
+        </section>
+
+        <!-- Domain Navigation -->
+        <nav class="domain-nav">
+            <button class="domain-tab active" data-domain="all">All (200)</button>
+            <button class="domain-tab" data-domain="d1">D1: Data Prep (56)</button>
+            <button class="domain-tab" data-domain="d2">D2: Model Dev (52)</button>
+            <button class="domain-tab" data-domain="d3">D3: Deploy (44)</button>
+            <button class="domain-tab" data-domain="d4">D4: Monitor (48)</button>
+        </nav>
+
+        <!-- Quiz Mode Selector -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="practice">Practice Mode</button>
+            <button class="mode-btn" data-mode="exam">Exam Mode (65 Qs, Timed)</button>
+        </div>
+
+        <!-- Question Cards Container -->
+        <main class="questions-container" id="questions-container">
+            <!-- Questions rendered here by JS -->
+        </main>
+
+        <!-- Quiz Modal -->
+        <div class="modal-overlay" id="modal-overlay">
+            <div class="modal" id="quiz-modal">
+                <div class="modal-header">
+                    <div class="modal-title-section">
+                        <div class="modal-badges">
+                            <span class="modal-domain-badge" id="modal-domain-badge">D1</span>
+                            <span class="modal-diff-badge" id="modal-diff-badge">Intermediate</span>
+                            <span class="modal-counter" id="modal-counter">Q1 of 200</span>
+                        </div>
+                    </div>
+                    <button class="modal-close" id="modal-close">&times;</button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <div class="question-text" id="modal-question"></div>
+                    <div class="options-list" id="modal-options"></div>
+                    <div class="explanation-box" id="explanation-box"></div>
+                </div>
+                <div class="modal-footer">
+                    <div class="modal-nav">
+                        <button class="btn btn-prev" id="modal-prev">&#8592; Previous</button>
+                        <button class="btn btn-next" id="modal-next">Next &#8594;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Mode Overlay -->
+        <div class="modal-overlay" id="exam-overlay">
+            <div class="modal exam-modal">
+                <div class="exam-header">
+                    <h2>Exam Mode</h2>
+                    <div class="exam-timer" id="exam-timer">170:00</div>
+                    <button class="modal-close" id="exam-close">&times;</button>
+                </div>
+                <div class="exam-progress">
+                    <div class="exam-progress-bar">
+                        <div class="exam-progress-fill" id="exam-progress-fill"></div>
+                    </div>
+                    <span id="exam-counter">1 / 65</span>
+                </div>
+                <div class="modal-body exam-body" id="exam-body">
+                    <div class="question-text" id="exam-question"></div>
+                    <div class="options-list" id="exam-options"></div>
+                </div>
+                <div class="modal-footer exam-footer">
+                    <button class="btn btn-prev" id="exam-prev">&#8592; Prev</button>
+                    <button class="btn btn-flag" id="exam-flag">&#9873; Flag</button>
+                    <button class="btn btn-next" id="exam-next">Next &#8594;</button>
+                    <button class="btn btn-submit" id="exam-submit" style="display:none;">Submit Exam</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Modal -->
+        <div class="modal-overlay" id="results-overlay">
+            <div class="modal results-modal">
+                <div class="modal-header">
+                    <h2>Exam Results</h2>
+                    <button class="modal-close" id="results-close">&times;</button>
+                </div>
+                <div class="modal-body results-body" id="results-body">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
